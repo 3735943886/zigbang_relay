@@ -22,7 +22,10 @@ Docker 이미지: [3735943886/zigbang-relay](https://hub.docker.com/repository/d
 
 ## Home Assistant App(Add-on)
 
-`relay`를 HA App으로 설치하려면 HA → 설정 → 앱 → 앱 스토어 → 우측 상단 ⋮ → 저장소
+[![이 저장소를 HA에 추가](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2F3735943886%2Fzigbang_relay)
+
+위 버튼을 누르면 내 HA에서 저장소 추가 창이 바로 열립니다(→ "Zigbang Doorlock Relay" 설치).
+수동으로 추가하려면 HA → 설정 → 앱 → 앱 스토어 → 우측 상단 ⋮ → 저장소
 → 이 저장소 URL(`https://github.com/3735943886/zigbang_relay`) 추가 → "Zigbang Doorlock Relay"
 설치. 설정법은 [`zigbang-relay-addon/DOCS.md`](zigbang-relay-addon/DOCS.md) 참조.
 
