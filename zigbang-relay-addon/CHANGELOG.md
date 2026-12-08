@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.14
+
+- **설치 단순화**: 구성 탭에서 relay 모드(`shadow`/`proxy`/`decloud`)만 고르면 됩니다. 포트, 직방 서버 주소, 저장 경로는 relay 가 채웁니다. 인증서는 HA 관례대로 `certfile`/`keyfile`(`/ssl` 기준, 기본 `fullchain.pem`/`privkey.pem`).
+- **규칙 자동 설치**: relay 규칙을 이미지에 넣었습니다(`/rules`). 더 이상 `/data/rules/` 로 복사할 필요가 없고, add-on 을 업데이트하면 규칙도 relay 와 같은 버전으로 바뀝니다. 직접 고친 규칙은 `rules_dir` 로 지정할 수 있습니다.
+- add-on 아이콘·로고와 구성 항목 설명(한국어/영어)을 추가했습니다.
+- zigbang_doorlock 통합(0.5.2+)이 "외부" relay 설정 때 이 add-on 의 호스트명을 자동으로 채웁니다.
+- **업데이트 시 주의**: 예전 구성 항목은 무시되고 기본값(`shadow`, `/ssl/fullchain.pem`·`/ssl/privkey.pem`)으로 시작합니다. 다른 모드나 인증서 경로를 쓰고 있었다면 구성 탭에서 다시 설정하세요. `/data/rules/` 는 지워도 됩니다. Docker·systemd 배포의 `relay.toml` 은 그대로 동작합니다(원하면 `rules_file = "/rules"` 로 이미지 규칙 사용).
+
 ## 0.1.13
 
 - **내부 구조 개편(동작 동일)**: relay 의 프로토콜·세션·규칙 판단을 I/O 없는 코어(`zigbang-core`)로 분리하고

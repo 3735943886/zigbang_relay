@@ -1,0 +1,23 @@
+configuration:
+  mode:
+    name: Relay mode
+    description: "shadow (recommended): goes through the Zigbang cloud, and the relay answers locally when the cloud is down. proxy: pass-through only. decloud: no Zigbang cloud at all (the Zigbang app stops working)."
+  certfile:
+    name: Certificate file
+    description: Public CA certificate (fullchain). Relative paths are under /ssl; the Let's Encrypt add-on defaults need no change.
+  keyfile:
+    name: Private key file
+    description: Private key for the certificate. Relative paths are under /ssl.
+  log_level:
+    name: Log level
+  observer_user:
+    name: Observer username
+    description: Auth for the 9883 observer. Enabled only when both username and password are set. Needed only if you expose 9883 on the host.
+  observer_pass:
+    name: Observer password
+  rules_dir:
+    name: Custom rules directory
+    description: Leave empty to use the rules bundled with the add-on (recommended). Set a path under /data only for your own modified rules; you then have to keep them in sync on updates.
+network:
+  18883/tcp: MQTTS — port the door lock connects to
+  5683/udp: UDP hole punch

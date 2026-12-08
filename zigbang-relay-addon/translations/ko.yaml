@@ -1,0 +1,23 @@
+configuration:
+  mode:
+    name: relay 모드
+    description: "shadow(권장): 직방 서버를 거치되 서버 장애 때 relay 가 대신 응답. proxy: 그대로 통과만. decloud: 직방 서버 없이 relay 만으로 동작(직방 앱 사용 불가)."
+  certfile:
+    name: 인증서 파일
+    description: 공인 CA 인증서(fullchain). 상대경로면 /ssl 기준 — Let's Encrypt add-on 기본값 그대로면 바꿀 필요 없음.
+  keyfile:
+    name: 개인키 파일
+    description: 인증서의 개인키. 상대경로면 /ssl 기준.
+  log_level:
+    name: 로그 수준
+  observer_user:
+    name: 관찰자 사용자명
+    description: 9883 관찰자 인증. 비밀번호와 둘 다 넣어야 켜짐. 9883 을 직접 host 로 열 때만 필요.
+  observer_pass:
+    name: 관찰자 비밀번호
+  rules_dir:
+    name: 사용자 규칙 디렉터리
+    description: 비우면 add-on 에 들어있는 규칙을 씀(권장). 직접 고친 규칙을 쓸 때만 /data 아래 경로 지정 — 그땐 업데이트 때 직접 맞춰야 함.
+network:
+  18883/tcp: MQTTS — 도어락이 접속하는 포트
+  5683/udp: UDP 홀펀치
