@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.15
+
+- relay 동작 변경 없음(이번 릴리스는 커미셔닝 도구 provision 수정).
+- provision: 도어락 SoftAP 와의 TLS 를 **TLS1.2 전용**으로 제안(1.3 암호군·확장 제외)하고, 키교환 곡선
+  순서를 예전 그대로(x25519, secp256r1, secp384r1) 고정 — 0.1.13·0.1.14 배포본은 빌드에 쓰인 rustls 0.23.48 이
+  secp384r1 을 맨 앞에 두면서 도어락이 `illegal_parameter` 로 연결을 거부하는 문제가 있었음(유력 원인).
+- provision: TLS 실패 시 로그에 상세 진단(버전·rustls 버전·주고받은 ClientHello/ServerHello/Alert 해석·원시
+  hex·"어느 단계에서 누가 끊었나" 판정)을 남김.
+
 ## 0.1.14
 
 - **설치 단순화**: 구성 탭에서 relay 모드(`shadow`/`proxy`/`decloud`)만 고르면 됩니다. 포트, 직방 서버 주소, 저장 경로는 relay 가 채웁니다. 인증서는 HA 관례대로 `certfile`/`keyfile`(`/ssl` 기준, 기본 `fullchain.pem`/`privkey.pem`).
