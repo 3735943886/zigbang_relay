@@ -3,7 +3,7 @@
 # 규칙(이미지에 담긴 /rules)·저장 경로를 채운다(relay_config.rs SimpleConfig) — 사용자가 rules 를 복사하거나
 # 업스트림 주소를 적을 필요 없음. 이미지는 root 로 돎(HA 관례 — /data·/ssl/privkey.pem 이 root 소유, Dockerfile 참조).
 name: "Zigbang Doorlock Relay"
-version: "0.1.15"
+version: "0.1.16"
 slug: "zigbang_relay"
 description: "직방 도어락 relay — zigbang_doorlock 통합과 함께 쓰는 로컬 MQTTS/UDP 중계"
 url: "https://github.com/3735943886/zigbang_relay"
