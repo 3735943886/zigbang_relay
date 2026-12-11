@@ -3,7 +3,7 @@
 # 규칙(이미지에 담긴 /rules)·저장 경로를 채운다(relay_config.rs SimpleConfig) — 사용자가 rules 를 복사하거나
 # 업스트림 주소를 적을 필요 없음. 이미지는 root 로 돎(HA 관례 — /data·/ssl/privkey.pem 이 root 소유, Dockerfile 참조).
 name: "Zigbang Doorlock Relay"
-version: "0.1.16"
+version: "0.1.18"
 slug: "zigbang_relay"
 description: "직방 도어락 relay — zigbang_doorlock 통합과 함께 쓰는 로컬 MQTTS/UDP 중계"
 url: "https://github.com/3735943886/zigbang_relay"
@@ -31,15 +31,19 @@ map:
 ports:
   18883/tcp: 18883
   5683/udp: 5683
+  # 구형 CoAP 락(옵션 coap)용 — 기본 비활성(null). coap 를 켤 때만 "네트워크"에서 포트를 지정.
+  5684/udp: null
 ports_description:
   18883/tcp: "MQTTS — 도어락이 접속하는 포트(프로비저닝 때 넣은 포트)"
   5683/udp: "UDP 홀펀치"
+  5684/udp: "CoAP/DTLS — 구형 CoAP 도어락(옵션 coap 켤 때만)"
 
 options:
   mode: "shadow"
   certfile: "fullchain.pem"
   keyfile: "privkey.pem"
   log_level: "info"
+  coap: false
 
 schema:
   mode: "list(shadow|proxy|decloud)"
@@ -49,3 +53,4 @@ schema:
   observer_user: "str?"
   observer_pass: "password?"
   rules_dir: "str?"
+  coap: "bool?"

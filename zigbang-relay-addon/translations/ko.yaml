@@ -18,6 +18,10 @@ configuration:
   rules_dir:
     name: 사용자 규칙 디렉터리
     description: 비우면 add-on 에 들어있는 규칙을 씀(권장). 직접 고친 규칙을 쓸 때만 /data 아래 경로 지정 — 그땐 업데이트 때 직접 맞춰야 함.
+  coap:
+    name: 구형 CoAP 도어락 지원(실험)
+    description: "provision 핸드셰이크가 1.0.0 인 구형 도어락(coaps://…:5684 로 접속)용 UDP 5684 경로. 지금은 관측 전용 — shadow/proxy 는 직방 서버로 그대로 통과시키며 접속을 로그로 남기고, decloud 는 응답하지 못합니다. 켠 뒤 네트워크에서 5684/udp 포트를 지정하세요."
 network:
   18883/tcp: MQTTS — 도어락이 접속하는 포트
   5683/udp: UDP 홀펀치
+  5684/udp: CoAP/DTLS — 구형 CoAP 도어락(옵션 coap)

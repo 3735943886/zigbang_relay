@@ -18,6 +18,10 @@ configuration:
   rules_dir:
     name: Custom rules directory
     description: Leave empty to use the rules bundled with the add-on (recommended). Set a path under /data only for your own modified rules; you then have to keep them in sync on updates.
+  coap:
+    name: Legacy CoAP door lock support (experimental)
+    description: "UDP 5684 route for older locks whose provisioning handshake is 1.0.0 (they connect to coaps://…:5684). Observation only for now: shadow/proxy pass traffic through to the Zigbang cloud and log the connection; decloud cannot answer. After enabling, set the 5684/udp port under Network."
 network:
   18883/tcp: MQTTS — port the door lock connects to
   5683/udp: UDP hole punch
+  5684/udp: CoAP/DTLS — legacy CoAP door lock (coap option)

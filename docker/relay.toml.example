@@ -34,3 +34,13 @@ proto = "udp"
 mode = "proxy"
 listen = "0.0.0.0:5683"
 upstream = "mqttudp.homeiot.zigbang-iot.com:5683"
+
+# (실험, 0.1.18+) 구형 CoAP 도어락 — provision 핸드셰이크가 1.0.0 이면 도어락이 coaps://주소:5684 로 접속.
+# 지금은 관측 전용: 직방 CoAP 서버로 그대로 통과시키며 DTLS 접속(ClientHello)을 로그로 남김.
+# 필요할 때만 주석 해제(5684/udp 를 엶).
+# [[route]]
+# name = "coap"
+# proto = "coap"
+# mode = "proxy"
+# listen = "0.0.0.0:5684"
+# upstream = "coap.homeiot.zigbang-iot.com:5684"
