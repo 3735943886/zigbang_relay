@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.19
+
+- provision: **구형 CoAP 도어락 주입 기본을 평문 `coap://` 로** 변경 — 이제 CoAP 경로(핸드셰이크 `1.0.0`)
+  기본 주입은 `coap://주소:5683`(평문)입니다. relay 가 이 포트에서 평문 CoAP 를 바로 받습니다. 등록이
+  거부(result≠200)되면 같은 페어링 세션에서 `coaps://주소:5684`(DTLS)로 한 번 자동 폴백합니다.
+  `--coap-url coaps://주소` 를 명시하면 예전처럼 DTLS(5684)로 넣습니다(포트는 스킴에 맞춰 자동: `coap://`=5683,
+  `coaps://`=5684, `--coap-port` 로 덮어쓰기 가능). 핸드셰이크가 `2.x` 인 도어락(MQTT)은 변화 없음.
+- relay: **평문 CoAP 경로(`coap-plain`) 추가** — 옵션 `coap` 을 켠 decloud 에서 5683/udp 로 평문 CoAP 를
+  받아 해석하고 ACK 합니다(DTLS 없이 붙는 도어락용). 같은 포트로 DTLS 접속이 오면 관측 로그를 남깁니다.
+  켜지 않으면 relay 동작은 0.1.18 과 같습니다.
+
 ## 0.1.18
 
 - provision: **구형 CoAP 도어락 주입 수정** — 핸드셰이크가 `1.0.0` 인 도어락은 MQTT 가 아니라 CoAP-over-DTLS
